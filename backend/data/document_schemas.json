@@ -1,0 +1,105 @@
+{
+  "schemas": [
+    {
+      "id": "invoice_standard_v1",
+      "doc_types": ["invoice"],
+      "title": "Standard commercial invoice",
+      "description": "Invoice with vendor, buyer, invoice number, dates, currency, tax, totals, and line items for goods or services.",
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "vendor_name": {"type": "string"},
+          "buyer_name": {"type": "string"},
+          "invoice_number": {"type": "string"},
+          "invoice_date": {"type": "string"},
+          "due_date": {"type": "string"},
+          "currency": {"type": "string"},
+          "subtotal": {"type": "number"},
+          "tax_amount": {"type": "number"},
+          "total_amount": {"type": "number"},
+          "line_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {"type": "string"},
+                "quantity": {"type": "number"},
+                "unit_price": {"type": "number"},
+                "amount": {"type": "number"}
+              }
+            }
+          }
+        },
+        "required": ["vendor_name", "invoice_number", "total_amount"]
+      }
+    },
+    {
+      "id": "resume_candidate_v1",
+      "doc_types": ["resume"],
+      "title": "Candidate résumé / CV",
+      "description": "Professional resume with name, contact, summary, work experience, education, and skills.",
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "full_name": {"type": "string"},
+          "email": {"type": "string"},
+          "phone": {"type": "string"},
+          "location": {"type": "string"},
+          "summary": {"type": "string"},
+          "skills": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "experience": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {"type": "string"},
+                "title": {"type": "string"},
+                "start_date": {"type": "string"},
+                "end_date": {"type": "string"},
+                "highlights": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          },
+          "education": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "institution": {"type": "string"},
+                "degree": {"type": "string"},
+                "year": {"type": "string"}
+              }
+            }
+          }
+        },
+        "required": ["full_name"]
+      }
+    },
+    {
+      "id": "kyc_identity_v1",
+      "doc_types": ["kyc"],
+      "title": "KYC identity document",
+      "description": "Know-your-customer document such as ID card or proof of address: legal name, document number, dates of issue/expiry, address, nationality.",
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "legal_name": {"type": "string"},
+          "date_of_birth": {"type": "string"},
+          "nationality": {"type": "string"},
+          "document_type": {"type": "string"},
+          "document_number": {"type": "string"},
+          "issue_date": {"type": "string"},
+          "expiry_date": {"type": "string"},
+          "address": {"type": "string"}
+        },
+        "required": ["legal_name", "document_type", "document_number"]
+      }
+    }
+  ]
+}
